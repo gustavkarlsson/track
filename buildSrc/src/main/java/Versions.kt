@@ -8,16 +8,16 @@ object Versions {
     const val targetSdk = 33
     val java = JavaVersion.VERSION_1_8
     const val jvmTarget = "1.8"
-    const val kotlin = "1.7.21"
+    const val kotlin = "1.9.24"
     const val coroutines = "1.6.4"
     const val annotations = "1.5.0"
-    const val androidGradle = "7.4.1"
+    const val androidGradle = "8.3.2"
     const val activityKtx = "1.6.1"
     const val ktlint = "11.2.0"
 
     // Test
     const val junit = "4.13.2"
-    const val mockito = "3.3.3"
+    const val mockito = "4.11.0"
     const val mockitoKotlin = "2.2.0"
     const val strikt = "0.33.0"
 
