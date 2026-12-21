@@ -32,14 +32,16 @@ jobs:
         java-version: '17'
         cache: 'gradle'
 
+    # Tag before publishing: GITHUB_TOKEN can't push a tag whose commit has workflow
+    # files that differ from every branch (e.g. if a workflow change was merged to master
+    # since this run started). Failing here is harmless; failing after publishing is not.
     - name: Create tag
+      id: tag
       env:
         VERSION: ${{ github.event.inputs.version }}
       run: |
-        git config user.name 'Github Actions'
-        git config user.email 'github-actions@users.noreply.github.com'
-        git fetch --tags
-        git tag "$VERSION"
+        git tag "$VERSION" "$GITHUB_SHA"
+        git push origin "refs/tags/$VERSION"
 
     - name: Publish to Maven Central
       env:
@@ -51,5 +53,8 @@ jobs:
         ORG_GRADLE_PROJECT_releaseVersion: ${{ github.event.inputs.version }}
       run: ./gradlew :lib:publishAndReleaseToMavenCentral --no-configuration-cache
 
-    - name: Push tag
-      run: git push origin --tags
+    - name: Delete tag
+      if: failure() && steps.tag.outcome == 'success'
+      env:
+        VERSION: ${{ github.event.inputs.version }}
+      run: git push origin --delete "refs/tags/$VERSION"
