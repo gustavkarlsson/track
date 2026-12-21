@@ -1,5 +1,5 @@
 [![Verify](https://github.com/gustavkarlsson/track/workflows/Verify/badge.svg)](https://github.com/gustavkarlsson/track/actions)
-[![Version](https://jitpack.io/v/gustavkarlsson/track.svg)](https://jitpack.io/#gustavkarlsson/track)
+[![Maven Central](https://img.shields.io/maven-central/v/se.gustavkarlsson.track/track)](https://central.sonatype.com/artifact/se.gustavkarlsson.track/track)
 [![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/gustavkarlsson/track/blob/master/LICENSE.md)
 
 # Track
@@ -141,39 +141,23 @@ private fun showRatingScreen() {
 
 ## Download
 
-Track is hosted on JitPack. Here's how you include it in your gradle project:
-
-**Step 1.** Add the JitPack repository to your `build.gradle` or `build.gradle.kts` file:
-
-Groovy
-```groovy
-repositories {
-    maven { url 'https://jitpack.io' }
-}
-```
-
-Kotlin
-```kotlin
-repositories {
-    maven(url = "https://jitpack.io")
-}
-```
-
-**Step 2.** Add the dependency:
+Track is available on Maven Central:
 
 Groovy
 ```groovy
 dependencies {
-    implementation 'com.github.gustavkarlsson:track:<latest_version>'
+    implementation 'se.gustavkarlsson.track:track:<latest_version>'
 }
 ```
 
 Kotlin
 ```kotlin
 dependencies {
-    implementation("com.github.gustavkarlsson:track:<latest_version>")
+    implementation("se.gustavkarlsson.track:track:<latest_version>")
 }
 ```
+
+Versions up to 0.7.0 are only available on JitPack, as `com.github.gustavkarlsson:track`.
 
 ## Demo app
 

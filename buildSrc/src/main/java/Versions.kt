@@ -14,6 +14,7 @@ object Versions {
     const val androidGradle = "8.3.2"
     const val activityKtx = "1.6.1"
     const val ktlint = "11.2.0"
+    const val mavenPublish = "0.34.0"
 
     // Test
     const val junit = "4.13.2"

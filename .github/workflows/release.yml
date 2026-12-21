@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version number (semantic)'
+        required: true
+
+jobs:
+  verify:
+    name: Verify
+    uses: ./.github/workflows/verify.yml
+    with:
+      skip-android-tests: true
+
+  release:
+    name: Release
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Set up JDK
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'zulu'
+        java-version: '17'
+        cache: 'gradle'
+
+    - name: Create tag
+      env:
+        VERSION: ${{ github.event.inputs.version }}
+      run: |
+        git config user.name 'Github Actions'
+        git config user.email 'github-actions@users.noreply.github.com'
+        git fetch --tags
+        git tag "$VERSION"
+
+    - name: Publish to Maven Central
+      env:
+        ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_PUBLISHER_USERNAME }}
+        ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PUBLISHER_PASSWORD }}
+        ORG_GRADLE_PROJECT_signAllPublications: true
+        ORG_GRADLE_PROJECT_signingKey: ${{ secrets.GPG_PRIVATE_KEY }}
+        ORG_GRADLE_PROJECT_signingPassword: ${{ secrets.GPG_PASSPHRASE }}
+        ORG_GRADLE_PROJECT_releaseVersion: ${{ github.event.inputs.version }}
+      run: ./gradlew :lib:publishAndReleaseToMavenCentral --no-configuration-cache
+
+    - name: Push tag
+      run: git push origin --tags

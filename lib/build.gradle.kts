@@ -1,10 +1,13 @@
 @file:Suppress("UnstableApiUsage")
 
+import com.vanniktech.maven.publish.AndroidSingleVariantLibrary
+
 plugins {
     id("com.android.library")
     id("kotlin-android")
     id("kotlin-parcelize")
-    `maven-publish`
+    id("com.vanniktech.maven.publish")
+    signing
 }
 
 android {
@@ -36,24 +39,43 @@ android {
         @Suppress("UnstableApiUsage")
         checkDependencies = true
     }
+}
 
-    publishing {
-        singleVariant("release") {
-            withSourcesJar()
-            withJavadocJar()
+mavenPublishing {
+    publishToMavenCentral()
+    configure(AndroidSingleVariantLibrary(variant = "release", sourcesJar = true, publishJavadocJar = true))
+    coordinates("se.gustavkarlsson.track", "track", findProperty("releaseVersion") as String)
+    pom {
+        name.set("Track")
+        description.set("Simple on-device event tracking for Android")
+        inceptionYear.set("2019")
+        url.set("https://github.com/gustavkarlsson/track/")
+        licenses {
+            license {
+                name.set("MIT License")
+                url.set("https://opensource.org/license/mit")
+            }
+        }
+        developers {
+            developer {
+                id.set("gustavkarlsson")
+                name.set("Gustav Karlsson")
+                url.set("https://github.com/gustavkarlsson/")
+            }
+        }
+        scm {
+            url.set("https://github.com/gustavkarlsson/track/")
+            connection.set("scm:git:git://github.com/gustavkarlsson/track.git")
+            developerConnection.set("scm:git:ssh://git@github.com/gustavkarlsson/track.git")
         }
     }
 }
 
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            artifactId = "track"
-            afterEvaluate {
-                from(components["release"])
-            }
-        }
-    }
+signing {
+    val signingKey = findProperty("signingKey") as? String
+    val signingPassword = findProperty("signingPassword") as? String
+    isRequired = signingKey != null && signingPassword != null
+    useInMemoryPgpKeys(signingKey, signingPassword)
 }
 
 dependencies {
