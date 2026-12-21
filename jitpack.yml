@@ -1,3 +1,0 @@
-before_install:
-  - sdk install java 11.0.18-zulu
-  - sdk use java 11.0.18-zulu

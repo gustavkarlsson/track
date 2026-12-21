@@ -12,6 +12,10 @@ android {
         targetCompatibility = Versions.java
     }
 
+    kotlinOptions {
+        jvmTarget = Versions.jvmTarget
+    }
+
     defaultConfig {
         applicationId = "se.gustavkarlsson.track.demo"
         minSdk = Versions.minAppSdk
