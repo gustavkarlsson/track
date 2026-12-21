@@ -82,6 +82,7 @@ jobs:
       with:
         api-level: 29
         arch: x86_64
+        emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -metrics-collection
         script: ./gradlew connectedAndroidTest
 
     - name: Upload lib reports
